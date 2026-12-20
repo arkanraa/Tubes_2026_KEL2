@@ -14,10 +14,14 @@ struct info_child1{
 
 struct info_parent2{
     string id;
+    string nama;
+    string alamat;
 };
 
 struct info_child2{
     string id;
+    int jumlah;
+    string catatan;
 };
 
 struct info_parent3{
