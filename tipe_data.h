@@ -40,9 +40,11 @@ void terima_data(info_child1 &x, bool all);
 
 void print_data(info_parent2 x, bool all);
 void terima_data(info_parent2 &x, bool all);
+void terima_detail(info_parent2 &x);
 
 void print_data(info_child2 x, bool all);
 void terima_data(info_child2 &x, bool all);
+void terima_detail(info_child2 &x);
 
 void print_data(info_parent3 x, bool all);
 void terima_data(info_parent3 &x, bool all);
