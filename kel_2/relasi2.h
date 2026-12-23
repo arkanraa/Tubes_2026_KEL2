@@ -3,30 +3,17 @@
 
 #include "parent2.h"
 #include "child2.h"
+#include "../kel_1/child1.h"
 
 #include <iostream>
 using namespace std;
 
-typedef struct elm_rel2 *adr_rel2;
+// Relasi modul_pembeli tidak memakai list relasi terpisah:
+// setiap ItemKeranjang (elm_child2) menyimpan pointer langsung ke Produk (adr_child1).
+// File ini berisi operasi-operasi untuk relasi Item -> Produk tersebut.
 
-struct elm_rel2{
-    adr_parent2 parent;
-    adr_child2 child;
-};
-
-struct List_rel2{
-};
-
-void create_list_rel2(List_rel2 &L);
-adr_rel2 alokasi_rel2(adr_parent2 parent, adr_child2 child);
-
-void insert_last_rel2(List_rel2 &L, adr_rel2 P);
-
-void delete_first_rel2(List_rel2 &L, adr_rel2 &P);
-void delete_last_rel2(List_rel2 &L, adr_rel2 &P);
-void delete_rel2(List_rel2 &L, adr_rel2 &P);
-
-void print_list_rel2(List_rel2 L, bool all);
-adr_rel2 find_element_rel2(List_rel2 L, adr_parent2 parent, adr_child2 child);
+void hubungkan_produk2(adr_child2 K, adr_child1 Prod);
+bool produk_dipakai2(List_parent2 L, adr_child1 Prod);
+void putus_relasi_produk2(List_parent2 &L, adr_child1 Prod);
 
 #endif // RELASI2_H_INCLUDED
