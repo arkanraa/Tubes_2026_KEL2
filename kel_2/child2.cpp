@@ -21,10 +21,9 @@ void dealokasi_child2(adr_child2 &P){
 
 void insert_last_child2(List_child2 &L, adr_child2 P){
     if (find_element_child2(L, P->info) != NULL) {
-    cout << "ID item sudah ada\n";
-    dealokasi_child2(P);
-    }
-    if (L.first == NULL) {
+        cout << "ID item sudah ada\n";
+        dealokasi_child2(P);
+    } else if (L.first == NULL) {
         L.first = P;
         L.last = P;
     } else {
@@ -60,7 +59,6 @@ void delete_last_child2(List_child2 &L, adr_child2 &P){
     }
 }
 
-// Melepas elemen P (yang sudah ada di dalam L) dari list
 void delete_child2(List_child2 &L, adr_child2 &P){
     if (P == NULL || L.first == NULL) return;
     if (P == L.first) {
@@ -97,7 +95,6 @@ void print_list_child2(List_child2 L, bool all){
     }
 }
 
-// Pencarian berdasarkan ID
 adr_child2 find_element_child2(List_child2 L, info_child2 x){
     adr_child2 P = L.first;
     while (P != NULL && P->info.id != x.id) {
