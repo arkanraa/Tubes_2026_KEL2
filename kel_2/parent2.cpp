@@ -76,8 +76,15 @@ void delete_parent2(List_parent2 &L, adr_parent2 &p){
 
 void print_list_parent2(List_parent2 L, bool all){
     adr_parent2 p = L.first;
-    while (p!=nullptr){
-        cout  << p->info.id << endl;
+    if (p == nullptr) {
+        cout << "List pembeli kosong" << endl;
+    }
+    while (p != nullptr){
+        print_data(p->info, all);
+        cout << endl;
+        if (all) {
+            print_list_child2(p->keranjang, true);
+        }
         p = p->next;
     }
 }
