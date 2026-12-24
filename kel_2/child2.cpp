@@ -20,6 +20,11 @@ void dealokasi_child2(adr_child2 &P){
 }
 
 void insert_last_child2(List_child2 &L, adr_child2 P){
+    if (find_element_child2(L, P->info) != NULL) {
+    cout << "ID item sudah ada\n";
+    dealokasi_child2(P);
+    return;
+    }
     if (L.first == NULL) {
         L.first = P;
         L.last = P;
