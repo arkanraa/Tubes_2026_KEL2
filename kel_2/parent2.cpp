@@ -1,21 +1,19 @@
 #include "parent2.h"
 #include "relasi2.h"
 
-void create_list_parent2(List_parent2 &L)
-{
+void create_list_parent2(List_parent2 &L){
     L.first = nullptr;
 }
 
-adr_parent2 alokasi_parent2(info_parent2 x)
-{
-    adr_parent2 p = new elm_parent2;
+adr_parent2 alokasi_parent2(info_parent2 x){
+  adr_parent2 p = new elm_parent2;
     p->info = x;
     p->next = nullptr;
+    create_list_child2(p->keranjang);  // tambahkan ini
     return p;
 }
 
-void insert_last_parent2(List_parent2 &L, adr_parent2 p)
-{
+void insert_last_parent2(List_parent2 &L, adr_parent2 p){
     if (find_element_parent2(L, p->info)!= nullptr){
         cout << "ID sudah ada"<< endl;
         delete p;
@@ -30,8 +28,7 @@ void insert_last_parent2(List_parent2 &L, adr_parent2 p)
     }
 }
 
-void delete_first_parent2(List_parent2 &L, adr_parent2 &p)
-{
+void delete_first_parent2(List_parent2 &L, adr_parent2 &p){
     p = L.first;
     if (p!=nullptr){
         L.first = p->next;
@@ -39,8 +36,7 @@ void delete_first_parent2(List_parent2 &L, adr_parent2 &p)
     }
 }
 
-void delete_last_parent2(List_parent2 &L, adr_parent2 &p)
-{
+void delete_last_parent2(List_parent2 &L, adr_parent2 &p){
     adr_parent2 q;
     p = L.first;
     if (p!= nullptr){
@@ -60,8 +56,7 @@ void delete_last_parent2(List_parent2 &L, adr_parent2 &p)
 
 }
 
-void delete_parent2(List_parent2 &L, adr_parent2 &p)
-{
+void delete_parent2(List_parent2 &L, adr_parent2 &p){
     adr_parent2 q;
     if (p != nullptr && L.first != nullptr) {
         if (p == L.first){
@@ -79,8 +74,7 @@ void delete_parent2(List_parent2 &L, adr_parent2 &p)
     }
 }
 
-void print_list_parent2(List_parent2 L, bool all)
-{
+void print_list_parent2(List_parent2 L, bool all){
     adr_parent2 p = L.first;
     while (p!=nullptr){
         cout  << p->info.id << endl;
@@ -88,8 +82,7 @@ void print_list_parent2(List_parent2 L, bool all)
     }
 }
 
-adr_parent2 find_element_parent2(List_parent2 L, info_parent2 x)
-{
+adr_parent2 find_element_parent2(List_parent2 L, info_parent2 x){
     adr_parent2 p = L.first;
     while (p != nullptr && p->info.id != x.id ) {
         p = p->next;
